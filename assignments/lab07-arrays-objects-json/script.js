@@ -1,4 +1,4 @@
-//author: ayeshasaad
+//author: ayeshasaad07
 // ^ Replace the placeholder above with your own GitHub username. Keep that line.
 
 // Lab 7 — follow README.md in this folder. Keep every function name exactly
