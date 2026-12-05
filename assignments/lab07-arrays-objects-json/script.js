@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: KhadijaBibi57
 // ^ Replace the placeholder above with your own GitHub username. Keep that line.
 
 // Lab 7 — follow README.md in this folder. Keep every function name exactly
@@ -24,26 +24,54 @@ const menuText = '[{"item":"Tea","price":3},{"item":"Coffee","price":4},{"item":
 // B1. lastItem(list)
 function lastItem(list) {
   // your code here
+  return list[list.length - 1];
 }
 
 // B2. totalOf(numbers)
 function totalOf(numbers) {
   // your code here
+  let total = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    total = total + numbers[i];
+  }
+
+  return total;
 }
 
 // B3. countAbove(numbers, limit)
 function countAbove(numbers, limit) {
   // your code here
+  let count = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > limit) {
+      count++;
+    }
+  }
+
+  return count;
 }
 
 // B4. makeStudent(name, age)
 function makeStudent(name, age) {
   // your code here
+  return {
+    name: name,
+    age: age
+  };
 }
 
 // B5. namesOf(list)
 function namesOf(list) {
   // your code here
+  let names = [];
+
+  for (let i = 0; i < list.length; i++) {
+    names.push(list[i].name);
+  }
+
+  return names;
 }
 
 // ===================== Part C =====================
@@ -53,7 +81,7 @@ function namesOf(list) {
 //     It has exactly ONE bug. Find it and fix it.
 function averageOf(numbers) {
   let total = 0;
-  for (let i = 0; i <= numbers.length; i++) {
+  for (let i = 0; i < numbers.length; i++) {
     total = total + numbers[i];
   }
   return total / numbers.length;
@@ -62,13 +90,31 @@ function averageOf(numbers) {
 // C9. orderTotal(items)
 function orderTotal(items) {
   // your code here
+  let total = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    total = total + items[i].price * items[i].qty;
+  }
+
+  return total;
 }
 
 // C10. priceFromJson(text, index)
 function priceFromJson(text, index) {
   // your code here
+  const menu = JSON.parse(text);
+  return menu[index].price;
 }
 
 // ===================== Try it =====================
 // Put console.log(...) lines below to try your functions in the browser,
 // for example:  console.log(totalOf(marks));
+
+console.log(lastItem(marks));
+console.log(totalOf(marks));
+console.log(countAbove(marks, 10));
+console.log(makeStudent("Sara", 20));
+console.log(namesOf(students));
+console.log(averageOf(marks));
+console.log(orderTotal(order));
+console.log(priceFromJson(menuText, 1));
