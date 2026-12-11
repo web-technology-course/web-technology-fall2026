@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: AreeshaAmeer001
 
 // Lab 8. Write all your code in THIS file. Do not edit index.html.
 // Follow Parts B and C of README.md in this folder, in order.
@@ -6,28 +6,58 @@
 // username, and keep that line.
 
 // ---------- Part B ----------
-// B1. Select #title and change its text.
+// B1. #title ka text change karna hai.
+document.querySelector("#title").textContent = "Study Circle - Week 8";
 
-// B2. Add the class "highlight" to the FIRST .tip only.
+// B2. Sirf PEHLE .tip ko "highlight" class deni hai.
+document.querySelector(".tip").classList.add("highlight");
 
-// B3. Remove the class "hidden" from #welcome.
+// B3. #welcome se "hidden" class hatani hai.
+document.querySelector("#welcome").classList.remove("hidden");
 
-// B4. The like counter (#likeBtn and #likeCount).
+// B4. Like wala button (#likeBtn aur #likeCount).
+let count = 0;
+const likeButton = document.querySelector("#likeBtn");
+const likeNumber = document.querySelector("#likeCount");
 
-// B5. The show / hide toggle (#rulesBtn and #rules).
+likeButton.addEventListener("click", function () {
+  count = count + 1;
+  likeNumber.textContent = count;
+});
 
+// B5. Show / Hide wala button (#rulesBtn aur #rules).
+const rulesButton = document.querySelector("#rulesBtn");
+const rulesBox = document.querySelector("#rules");
+
+rulesButton.addEventListener("click", function () {
+  if (rulesBox.style.display === "none") {
+    rulesBox.style.display = "block";
+  } else {
+    rulesBox.style.display = "none";
+  }
+});
 
 // ---------- Part C ----------
-// C7. This form code has THREE bugs. Find them and fix them.
-// Then add C8 (the "error" class) and C9 (the live preview) below it.
-const form = document.querySelector("joinForm");
-const username = document.querySelector("#username");
-const message = document.querySelector("#message");
+// C7. Form wale code me 3 bugs the, wo fix kar diye hain.
+// Neeche C8 (error class) aur C9 (live preview) bhi add kar diya hai.
+const joinForm = document.querySelector("#joinForm");
+const userNameInput = document.querySelector("#username");
+const msgBox = document.querySelector("#message");
 
-form.addEventListener("submit", function (event) {
-  if (username.textContent === "") {
-    message.textContent = "Please type your name.";
+joinForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  if (userNameInput.value === "") {
+    msgBox.textContent = "Please type your name.";
+    msgBox.classList.add("error");
   } else {
-    message.textContent = "Welcome, " + username.value + "!";
+    msgBox.textContent = "Welcome, " + userNameInput.value + "!";
+    msgBox.classList.remove("error");
   }
+});
+
+// C9. Live preview
+const previewBox = document.querySelector("#preview");
+
+userNameInput.addEventListener("input", function () {
+  previewBox.textContent = "Your badge: " + userNameInput.value;
 });
