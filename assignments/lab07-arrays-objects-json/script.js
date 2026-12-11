@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: AreeshaAmeer001
 // ^ Replace the placeholder above with your own GitHub username. Keep that line.
 
 // Lab 7 — follow README.md in this folder. Keep every function name exactly
@@ -8,67 +8,120 @@
 
 // Example data you can use to try your functions in the Console.
 const marks = [12, 7, 20, 15];
+
 const students = [
   { name: "Ayesha", age: 19 },
   { name: "Bilal", age: 21 },
   { name: "Sara", age: 20 },
 ];
+
 const order = [
   { item: "Tea", price: 3, qty: 2 },
   { item: "Samosa", price: 2, qty: 3 },
 ];
+
 const menuText = '[{"item":"Tea","price":3},{"item":"Coffee","price":4},{"item":"Cake","price":6}]';
+
 
 // ===================== Part B =====================
 
 // B1. lastItem(list)
 function lastItem(list) {
-  // your code here
+  let index = list.length - 1;
+  return list[index];
 }
+
 
 // B2. totalOf(numbers)
 function totalOf(numbers) {
-  // your code here
+  let sum = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+  }
+
+  return sum;
 }
+
 
 // B3. countAbove(numbers, limit)
 function countAbove(numbers, limit) {
-  // your code here
+  let counter = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > limit) {
+      counter++;
+    }
+  }
+
+  return counter;
 }
+
 
 // B4. makeStudent(name, age)
 function makeStudent(name, age) {
-  // your code here
+  let student = {
+    name: name,
+    age: age
+  };
+
+  return student;
 }
+
 
 // B5. namesOf(list)
 function namesOf(list) {
-  // your code here
+  let result = [];
+
+  for (let i = 0; i < list.length; i++) {
+    result.push(list[i].name);
+  }
+
+  return result;
 }
+
 
 // ===================== Part C =====================
 
-// C8. averageOf(numbers) should give back the average of the numbers.
-//     averageOf([12, 7, 20, 15]) should give back 13.5.
-//     It has exactly ONE bug. Find it and fix it.
+// C8. averageOf(numbers)
 function averageOf(numbers) {
-  let total = 0;
-  for (let i = 0; i <= numbers.length; i++) {
-    total = total + numbers[i];
+  let sum = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
   }
-  return total / numbers.length;
+
+  return sum / numbers.length;
 }
+
 
 // C9. orderTotal(items)
 function orderTotal(items) {
-  // your code here
+  let bill = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    bill += items[i].price * items[i].qty;
+  }
+
+  return bill;
 }
+
 
 // C10. priceFromJson(text, index)
 function priceFromJson(text, index) {
-  // your code here
+  let products = JSON.parse(text);
+
+  return products[index].price;
 }
 
+
 // ===================== Try it =====================
-// Put console.log(...) lines below to try your functions in the browser,
-// for example:  console.log(totalOf(marks));
+
+console.log("Last Item:", lastItem(marks));
+console.log("Total:", totalOf(marks));
+console.log("Count Above 10:", countAbove(marks, 10));
+console.log("Student:", makeStudent("Areesha", 20));
+console.log("Names:", namesOf(students));
+console.log("Average:", averageOf(marks));
+console.log("Order Total:", orderTotal(order));
+console.log("JSON Price:", priceFromJson(menuText, 1));
