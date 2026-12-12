@@ -2,34 +2,21 @@
 
 ## One-word answers
 
-Write ONE word, letter or number after each colon. Don't change anything else on the line.
-
-W1 is about this code. `orderFood` is the pretend kitchen from R17: it gives back a Promise.
-
-```javascript
-async function main() {
-  console.log("A");
-  const food = await orderFood("Tea");
-  console.log("B");
-}
-main();
-console.log("C");
-```
-
-- W1 Which letter is printed LAST (A / B / C):
-- W2 How many `await`s does it take to get an object from `fetch` (a number):
-- W3 The kitchen sends text that is not JSON, so `response.json()` fails. Which block runs next (try / catch):
-- W4 Which file ending tells Node that a file is CommonJS (cjs / mjs):
-
-## Explain it
-
-Write at least 2 full sentences under each "Your answer:" line, in your own
-words. Don't delete or change the question lines.
+- W1 Which letter is printed LAST (A / B / C): B
+- W2 How many `await`s does it take to get an object from `fetch` (a number): 2
+- W3 The kitchen sends text that is not JSON, so `response.json()` fails. Which block runs next (try / catch): catch
+- W4 Which file ending tells Node that a file is CommonJS (cjs / mjs): cjs
 
 ## Q1. Use the restaurant story to explain what a Promise is and what `await` does. In the W1 code, why is "C" printed before "B"?
 
 Your answer:
+A Promise is like a receipt you get in a restaurant after you order food. It does not mean the food is ready, it only means your order is noted and the food will come later. `await` means to wait at your table for that food without blocking the whole restaurant.
+
+In the W1 code, `main()` prints "A" and then hits `await`. So it pauses there and lets the rest of the program continue. That is why "C" prints right away, and "B" prints only later when the food Promise is ready.
 
 ## Q2. Before your fix, `loadSpecial` had no `await`. What went wrong, and why? Why does getting data with `fetch` take two waits?
 
 Your answer:
+Before the fix, `loadSpecial` called `fetch` without `await`, so `response` was still just a Promise, not the real response. A Promise does not have `.json()`, so the code crashed with `response.json is not a function`.
+
+Getting data with `fetch` takes two waits because the first `await` waits for the kitchen to answer and give the response, and the second `await` waits for the body of that response to be read and changed into a JavaScript object.
