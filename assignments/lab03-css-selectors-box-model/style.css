@@ -1,45 +1,20 @@
-
-/* author: your-github-username */
-
-/* Universal Selector */
-* {
-    box-sizing: border-box;
+/* Poori page par box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-/* Body Styling */
-body {
-    font-family: Arial, sans-serif;
-    color: #333333;
-    background-color: rgb(245, 245, 245);
-}
+/* Element selector */
+p { line-height: 1.5; }
 
-/* Main Heading */
-h1 {
-    color: tomato;
-    text-align: center;
-}
-
-/* Tagline Styling */
-.tagline {
-    font-size: 18px;
-    text-align: center;
-}
-
-/* Card Styling */
+/* Class selector */
 .card {
-    width: 80%;
-    padding: 20px;
-    border: 2px solid #1a5276;
-    margin: 20px auto;
-    background-color: rgb(255, 255, 255);
+  padding: 16px;          /* andar ki space */
+  border: 1px solid gray;
+  margin: 12px;           /* bahar ki space */
 }
 
-/* Note Paragraph Styling */
-.note {
-    color: #1a5276;
-}
+/* ID selector */
+#header { background: #eee; }
 
-/* ID Selector: Higher Specificity */
-#special {
-    color: crimson;
-}
+/* Descendant aur pseudo-class */
+nav a:hover { text-decoration: underline; }
