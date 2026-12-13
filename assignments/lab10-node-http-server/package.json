@@ -1,0 +1,17 @@
+
+{
+  "name": "lab10-node-http-server",
+  "version": "1.0.0",
+  "description": "| | | |---|---| | **Type** | Graded take-home lab — 10 marks, counts toward the **lab grade** (the 1 credit hour) | | **Covers** | Lecture 18 · read Student Reader R18 first | | **Released** | Week 9 | | **Due** | 7 days after release — the exact date and time are in the announcement. Late = 0. | | **Branch name** | `lab10-node-http-server` | | **Files you edit** | `server.js`, `answers.md`, and a new `package.json` that you create | | **Tests** | `tests/test.js` (Node's built-in test runner — nothing to install) |",
+  "main": "hello.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
