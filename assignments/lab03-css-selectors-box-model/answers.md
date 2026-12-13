@@ -6,9 +6,9 @@ Write ONE number after each colon (pixels, no "px"). Don't change anything else 
 
 A box has `width: 300px; padding: 20px; border: 5px solid; margin: 10px;`
 
-- N1 how wide the box is, not counting margin, with the default box-sizing:
-- N2 how wide the box is, not counting margin, with `box-sizing: border-box`:
-- N3 how wide the content area is, with `box-sizing: border-box`:
+- N1 how wide the box is, not counting margin, with the default box-sizing:350
+- N2 how wide the box is, not counting margin, with `box-sizing: border-box`:300
+- N3 how wide the content area is, with `box-sizing: border-box`:250
 
 ## Explain it
 
@@ -19,6 +19,10 @@ words. Don't delete or change the question lines.
 
 Your answer:
 
+The second paragraph shows blue because the ID selector #special has higher specificity than the class selector .note. Both selectors apply to the paragraph, but the ID selector gets priority.
+
 ## Q2. What is the difference between `padding` and `margin`? Which one gets the card's background colour?
 
 Your answer:
+
+Padding is the space inside an element, between its content and border. Margin is the space outside the border, and the padding area gets the card's background colour.
