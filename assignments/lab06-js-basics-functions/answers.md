@@ -17,8 +17,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Before you fixed it, `withTax(200)` printed 220 in the Console, but the test still said it gave back `undefined`. Why? What is the difference between `return` and `console.log`?
 
-Your answer:
+Your answer:`console.log` only shows the value on the screen for us to read, but it does not send the value back to the caller. The `return` keyword sends the value out of the function so that the test or another function can actually use it. Since the original code used only `console.log`, the test got undefined.
 
 ## Q2. Why did `addPoints` crash with `const`, and why does `let` fix it? For your three B1 variables, why is `cupsSold` a `let` but `shopName` a `const`?
 
-Your answer:
+Your answer:A `const` variable cannot be reassigned to a new value, so addPoints crashed when it tried to update the total. Using `let` fixes this because it allows the variable to be changed later. `cupsSold` is a `let` because the number of cups sold changes every day, while `shopName` is a `const` because the shop name will never change.
