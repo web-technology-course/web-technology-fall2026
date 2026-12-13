@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: alishbajahanzaib
 // ^ Replace the placeholder above with your own GitHub username. Keep that line.
 
 // Lab 7 — follow README.md in this folder. Keep every function name exactly
@@ -23,27 +23,43 @@ const menuText = '[{"item":"Tea","price":3},{"item":"Coffee","price":4},{"item":
 
 // B1. lastItem(list)
 function lastItem(list) {
-  // your code here
+  return list[list.length - 1];
 }
 
 // B2. totalOf(numbers)
 function totalOf(numbers) {
-  // your code here
+  let total = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    total = total + numbers[i];
+  }
+  return total;
 }
 
 // B3. countAbove(numbers, limit)
 function countAbove(numbers, limit) {
-  // your code here
+  let count = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > limit) {
+      count++;
+    }
+  }
+  return count;
 }
 
 // B4. makeStudent(name, age)
-function makeStudent(name, age) {
-  // your code here
+function makeStudent(name, age){
+  return {
+    name: name,
+    age: age
+  };
 }
 
 // B5. namesOf(list)
-function namesOf(list) {
-  // your code here
+function namesOf(list){
+  let names =[];
+  for (let i = 0; i < list.length; i++){
+    names.push(list[i].name); }
+  return names;
 }
 
 // ===================== Part C =====================
@@ -51,22 +67,27 @@ function namesOf(list) {
 // C8. averageOf(numbers) should give back the average of the numbers.
 //     averageOf([12, 7, 20, 15]) should give back 13.5.
 //     It has exactly ONE bug. Find it and fix it.
-function averageOf(numbers) {
+function averageOf(numbers){
   let total = 0;
-  for (let i = 0; i <= numbers.length; i++) {
+  for (let i = 0; i < numbers.length; i++){
     total = total + numbers[i];
   }
   return total / numbers.length;
 }
 
 // C9. orderTotal(items)
-function orderTotal(items) {
-  // your code here
+function orderTotal(items){
+  let total = 0;
+  for (let i = 0; i < items.length; i++){
+    total = total + (items[i].price * items[i].qty); }
+  return total;
 }
 
 // C10. priceFromJson(text, index)
 function priceFromJson(text, index) {
-  // your code here
+  let items = JSON.parse(text);
+
+  return items[index].price;
 }
 
 // ===================== Try it =====================
