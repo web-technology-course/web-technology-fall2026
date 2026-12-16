@@ -1,4 +1,5 @@
-// author: your-github-username
+
+// author: Ayesha-Kaleem
 
 // Lab 10. Your first server. Follow Parts B and C of README.md.
 // Replace "your-github-username" on the first line with your own GitHub
@@ -13,22 +14,50 @@ import http from "node:http";
 const PORT = process.env.PORT || 3000;
 
 // Our data lives in a plain array, like in L14.
-// B3: add a fourth item of your own here.
 const menu = [
   { name: "Chai", price: 50 },
   { name: "Samosa", price: 40 },
   { name: "Biryani", price: 250 },
+  { name: "Lassi", price: 90 },
 ];
 
+// Count visits to the /visits route.
+let visits = 0;
+
 // This function runs once for EVERY request that arrives.
-// req = the request (what the client asked for), res = the response we send back.
 const server = http.createServer((req, res) => {
   if (req.url === "/") {
+    // B2: Welcome message
     res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("Hello from the kitchen!");
+    res.end("Welcome to the Lab 10 kitchen!");
+
+  } else if (req.url === "/menu") {
+    // B3: Send the menu as JSON
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(menu));
+
+  } else if (req.url === "/visits") {
+    // C6: Count visits to this route
+    visits++;
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ visits: visits }));
+
+  } else if (req.url === "/cheap") {
+    // C7: Find menu items costing less than 100
+    const cheap = [];
+
+    for (const item of menu) {
+      if (item.price < 100) {
+        cheap.push(item);
+      }
+    }
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(cheap));
+
   } else {
-    // B4: this branch has a bug. Find it.
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    // B4: Return 404 for unknown routes
+    res.writeHead(404, { "Content-Type": "text/plain" });
     res.end("Not found");
   }
 });

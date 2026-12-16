@@ -1,0 +1,9 @@
+{
+  "name": "lab10-node-http-server",
+  "version": "1.0.0",
+  "description": "Lab 10 Node.js HTTP Server",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
