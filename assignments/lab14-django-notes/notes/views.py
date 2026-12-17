@@ -24,4 +24,7 @@ def delete_note(request, pk):
     return redirect("notes")
 
 
-# Part C7: write the note_detail view below this line.
+# Part C7: the page for one note.
+def note_detail(request, pk):
+    note = get_object_or_404(Note, pk=pk)  # one note by its pk, or 404
+    return render(request, "notes/note_detail.html", {"note": note})
