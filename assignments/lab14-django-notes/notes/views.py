@@ -25,3 +25,6 @@ def delete_note(request, pk):
 
 
 # Part C7: write the note_detail view below this line.
+def note_detail(request, pk):
+    note = get_object_or_404(Note, pk=pk)
+    return render(request, "notes/note_detail.html", {"note": note})
