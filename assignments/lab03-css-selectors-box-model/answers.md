@@ -17,8 +17,9 @@ words. Don't delete or change the question lines.
 
 ## Q1. In your page, `.note` and `#special` both set a colour for the second paragraph. Which colour does it show, and why?
 
-Your answer:
+Your answer:The second paragraph shows the colour set by `#special` (red) rather than the colour set by `.note`. This happens because an ID selector has higher CSS specificity than a class selector, so `#special` overrides `.note` regardless of which rule comes first.
+
 
 ## Q2. What is the difference between `padding` and `margin`? Which one gets the card's background colour?
 
-Your answer:
+Your answer:Padding is the space inside the border between the element's content and its border, while margin is the transparent space outside the border separating the element from neighboring elements. The padding area receives the card's background colour, whereas the margin area stays transparent.
