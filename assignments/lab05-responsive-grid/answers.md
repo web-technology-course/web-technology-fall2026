@@ -24,8 +24,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Your `@media` block sits below the normal `.cards` rule. On a small screen, why does the rule inside `@media` win? What would go wrong if you moved the whole `@media` block to the top of the file?
 
-Your answer:
+Your answer:The media query rule wins because it appears below the normal .cards rule in the CSS file and both rules have the same specificity. CSS follows the cascade order, so when the screen width is 600px or less, the later rule changes the grid into one column. If I moved the media query to the top, the normal .cards rule below it could override the media query.
 
 ## Q2. Before Part C, the cards stacked when you dragged the window narrow, but not in phone mode. What does the viewport tag tell the phone, and why did that fix it?
 
-Your answer:
+Your answer:The viewport tag tells the phone to use the actual width of its screen instead of pretending that the webpage is displayed on a wider desktop-sized screen. Before adding this tag, the media query could not work properly because the phone used a wider virtual viewport. After adding the viewport tag, the browser correctly recognized the screen width and applied the mobile CSS rules, making the cards stack vertically.
