@@ -1,67 +1,78 @@
-// author: your-github-username
-// ^ Replace the placeholder above with your own GitHub username. Keep that line.
 
-// Lab 6 — follow README.md in this folder. Keep every function name exactly
-// as it is. Each function must RETURN its answer (not console.log it).
+// author: chand-khan824
 
-// ===================== Part B =====================
+// Part B — Variables
 
-// B1. TODO: declare the three variables here (see README.md, Part B, item 1).
+const shopName = "Campus Chai Corner";
+let cupsSold = 0;
+const isOpen = true;
 
 
-// B2. welcome(name)
+// 2. Welcome function
 function welcome(name) {
-  // your code here
+    return "Welcome, " + name + "!";
 }
 
-// B3. totalPrice(price, quantity)
+
+// 3. Total price function
 function totalPrice(price, quantity) {
-  // your code here
+    return price * quantity;
 }
 
-// B4. slicesLeft(slices, people)
+
+// 4. Slices left function
 function slicesLeft(slices, people) {
-  // your code here
+    return slices % people;
 }
 
-// B5. ticketPrice(age)
+
+// 5. Ticket price function
 function ticketPrice(age) {
-  // your code here
+    if (age < 12) {
+        return 50;
+    } else {
+        return 100;
+    }
 }
 
-// B6. canVote(age, hasId)
+
+// 6. Can vote function
 function canVote(age, hasId) {
-  // your code here
+    return age >= 18 && hasId === true;
 }
 
-// ===================== Part C =====================
-// Each function below has exactly ONE bug. Find it and fix it.
-// Don't rename the functions.
 
-// C8. withTax(price) should give back the price plus 10% tax.
-//     withTax(200) should give back 220.
+// Part C — Fix three bugs
+
+// 8. withTax
 function withTax(price) {
-  console.log(price + price * 10 / 100);
+    return price * 1.1;
 }
 
-// C9. addPoints(score, points) should give back score + points.
-//     addPoints(40, 5) should give back 45.
+
+// 9. addPoints
 function addPoints(score, points) {
-  const total = score;
-  total = total + points;
-  return total;
+    let total = score + points;
+    return total;
 }
 
-// C10. isFree(price) should give back true when price is 0, and false
-//      for any other price.
+
+// 10. isFree
 function isFree(price) {
-  if (price = 0) {
-    return true;
-  } else {
-    return false;
-  }
+    if (price === 0) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
-// ===================== Try it =====================
-// Put console.log(...) lines below to try your functions in the browser,
-// for example:  console.log(welcome("Sara"));
+
+// Testing functions
+console.log(welcome("Sara"));
+console.log(totalPrice(50, 3));
+console.log(slicesLeft(8, 3));
+console.log(ticketPrice(11));
+console.log(canVote(18, true));
+console.log(withTax(100));
+console.log(addPoints(40, 5));
+console.log(isFree(0));
