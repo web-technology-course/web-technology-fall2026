@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Setting `width` on the menu links did nothing until you added `display: inline-block`. Why?
 
-Your answer:
+Your answer:The <a> element is an inline element by default, so its width cannot normally be applied. By adding display: inline-block, the link behaves like an inline element but also accepts width and height properties.
 
 ## Q2. Does `display: flex` go on the parent or on the children? What happens to the children when you add it?
 
-Your answer:
+Your answer:The display: flex property is applied to the parent container, not directly to its children. When Flexbox is applied, the direct children automatically become flex items and are arranged along the main axis, allowing us to control their alignment, spacing, and direction.
