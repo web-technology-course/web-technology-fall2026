@@ -1,9 +1,37 @@
-/* author: your-github-username */
+/* author: chand-khan824 */
 
-/*
-    TODO (Lab 3): style index.html by writing rules in THIS file only.
-    Follow Parts B and C of README.md in this folder.
-    Replace "your-github-username" on the first line with your own
-    GitHub username, and keep that line.
-    You may delete this TODO comment when you're done.
-*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #2c3e50;
+    background-color: rgb(244, 246, 248);
+}
+
+h1 {
+    color: navy;
+    text-align: center;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.card {
+    width: 400px;
+    padding: 20px;
+    border: 2px solid #2c3e50;
+    margin: 20px auto;
+    background-color: white;
+}
+
+.note {
+    color: teal;
+}
+
+#special {
+    color: #c0392b;
+}
