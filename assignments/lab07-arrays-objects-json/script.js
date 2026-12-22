@@ -1,74 +1,84 @@
-// author: your-github-username
-// ^ Replace the placeholder above with your own GitHub username. Keep that line.
 
-// Lab 7 — follow README.md in this folder. Keep every function name exactly
-// as it is. Each function must RETURN its answer (not console.log it).
-// Every loop in this lab is a for loop like the ones in R14:
-//   for (let i = 0; i < list.length; i++) { ... }
+// author: chand-khan824
 
-// Example data you can use to try your functions in the Console.
-const marks = [12, 7, 20, 15];
-const students = [
-  { name: "Ayesha", age: 19 },
-  { name: "Bilal", age: 21 },
-  { name: "Sara", age: 20 },
-];
-const order = [
-  { item: "Tea", price: 3, qty: 2 },
-  { item: "Samosa", price: 2, qty: 3 },
-];
-const menuText = '[{"item":"Tea","price":3},{"item":"Coffee","price":4},{"item":"Cake","price":6}]';
+// Part B
 
-// ===================== Part B =====================
-
-// B1. lastItem(list)
+// 1. Return the last item of the array
 function lastItem(list) {
-  // your code here
+    return list[list.length - 1];
 }
 
-// B2. totalOf(numbers)
+// 2. Return the sum of all numbers
 function totalOf(numbers) {
-  // your code here
+    let total = 0;
+
+    for (let i = 0; i < numbers.length; i++) {
+        total += numbers[i];
+    }
+
+    return total;
 }
 
-// B3. countAbove(numbers, limit)
+// 3. Count numbers greater than the limit
 function countAbove(numbers, limit) {
-  // your code here
+    let count = 0;
+
+    for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] > limit) {
+            count++;
+        }
+    }
+
+    return count;
 }
 
-// B4. makeStudent(name, age)
+// 4. Create a student object
 function makeStudent(name, age) {
-  // your code here
+    return {
+        name: name,
+        age: age
+    };
 }
 
-// B5. namesOf(list)
+// 5. Return an array containing only student names
 function namesOf(list) {
-  // your code here
+    let names = [];
+
+    for (let i = 0; i < list.length; i++) {
+        names.push(list[i].name);
+    }
+
+    return names;
 }
 
-// ===================== Part C =====================
 
-// C8. averageOf(numbers) should give back the average of the numbers.
-//     averageOf([12, 7, 20, 15]) should give back 13.5.
-//     It has exactly ONE bug. Find it and fix it.
+// Part C
+
+// 8. Calculate the average
 function averageOf(numbers) {
-  let total = 0;
-  for (let i = 0; i <= numbers.length; i++) {
-    total = total + numbers[i];
-  }
-  return total / numbers.length;
+    let total = 0;
+
+    for (let i = 0; i < numbers.length; i++) {
+        total += numbers[i];
+    }
+
+    return total / numbers.length;
 }
 
-// C9. orderTotal(items)
+// 9. Calculate the total order bill
 function orderTotal(items) {
-  // your code here
+    let total = 0;
+
+    for (let i = 0; i < items.length; i++) {
+        total += items[i].price * items[i].qty;
+    }
+
+    return total;
 }
 
-// C10. priceFromJson(text, index)
+// 10. Get price from JSON text
 function priceFromJson(text, index) {
-  // your code here
-}
+    let menu = JSON.parse(text);
 
-// ===================== Try it =====================
-// Put console.log(...) lines below to try your functions in the browser,
-// for example:  console.log(totalOf(marks));
+    return menu[index].price;
+}
