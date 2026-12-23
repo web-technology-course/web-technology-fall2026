@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. You committed the new file in `notes/migrations/` but not `db.sqlite3`. What does a migration file record, and why does the migration file belong in Git when the database file does not?
 
-Your answer:
+Your answer:A migration file records changes made to the database structure, such as adding a new field to a model. It belongs in Git so other developers and the test system can apply the same changes to their own databases. The database file does not need to be committed because it contains local data and can be created again using migrations.
 
 ## Q2. Before your fix in Part C, the Delete button gave "403 Forbidden". Why did Django refuse it, and what does the CSRF token protect against?
 
-Your answer:
+Your answer:Django refused the Delete request because the form did not include a valid CSRF token. A CSRF token protects users from unauthorized requests sent from another website using their logged-in session. Adding {% csrf_token %} to the form allows Django to verify that the request came from the correct website.
