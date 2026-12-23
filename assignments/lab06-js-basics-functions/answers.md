@@ -17,8 +17,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Before you fixed it, `withTax(200)` printed 220 in the Console, but the test still said it gave back `undefined`. Why? What is the difference between `return` and `console.log`?
 
-Your answer:
+Your answer:onsole.log() only displays a value in the Console; it does not give that value back to the function caller. The return statement sends the calculated value back, so another part of the program can use it. That is why withTax() needed return instead of console.log().
 
 ## Q2. Why did `addPoints` crash with `const`, and why does `let` fix it? For your three B1 variables, why is `cupsSold` a `let` but `shopName` a `const`?
 
-Your answer:
+Your answer:The addPoints function crashed because a variable declared with const cannot be assigned a new value. Using let fixes this because it allows the variable to be updated. cupsSold uses let because the number of cups sold can change, while shopName uses const because the shop name does not need to change.

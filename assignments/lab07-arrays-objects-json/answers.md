@@ -23,8 +23,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Before you fixed it, `averageOf` had `i <= numbers.length`. On the last round, which item did it try to read, and what did that do to the total?
 
-Your answer:
+Your answer:On the last round, the loop tried to read numbers[4], but the array only had indexes 0, 1, 2 and 3. This returned undefined, and adding undefined to the total changed the result to NaN (Not a Number).
 
 ## Q2. `makeStudent` gives back an object, and `namesOf` gives back an array. When do you use an object, and when an array? Use this lab as your example.
 
-Your answer:
+Your answer:We use an object when we want to store related information about one item using keys and values. In this lab, makeStudent creates an object containing a student's name and age. We use an array when we want to store a list of items in order. In namesOf, an array stores the names of all students.
