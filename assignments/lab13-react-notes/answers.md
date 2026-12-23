@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. You clicked Like on one note and only that note's number went up. Why didn't the other notes change too?
 
-Your answer:
+Your answer:Each Note component has its own separate state using useState. When I click the Like button, only the likes value of that particular note changes. Other notes have their own state, so their Like counts remain unchanged.
 
 ## Q2. Before your fix in Part C, "Fetching notes..." printed again and again. Why did that happen, and what did adding `[]` change?
 
-Your answer:
+Your answer:The useEffect was running after every render because it had no dependency array. When setNotes updated the notes, React rendered the component again and the effect ran again. Adding an empty dependency array [] makes the effect run only once after the first render.
