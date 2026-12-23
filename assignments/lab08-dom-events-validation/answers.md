@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Why does the `<script>` tag go at the end of `<body>`? If it were moved into `<head>`, what would `document.querySelector("#title")` give back, and what would happen next?
 
-Your answer:
+Your answer:The script tag goes at the end of the body so that the HTML elements are loaded before JavaScript runs. If it were moved into the head without using a loading strategy such as defer, document.querySelector("#title") would return null because the title element would not exist yet. JavaScript would then fail when trying to change its text.
 
 ## Q2. What does `event.preventDefault()` do in your form code, and what went wrong when it was missing? Why must the server check the name again later?
 
-Your answer:
+Your answer:event.preventDefault() stops the form's default submission behavior, which normally reloads the page. Without it, the page could reload before the user sees the JavaScript message. The server must check the name again because users can bypass browser-side JavaScript, so server-side validation is needed to protect the application and its data.
