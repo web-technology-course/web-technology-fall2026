@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Why does the connection string live in `.env` and not in `app.js`? What must you do if it was ever pushed to GitHub?
 
-Your answer:
+Your answer:The connection string is stored in the .env file to keep database credentials private and secure. We should not write it directly in app.js because the code may be uploaded to GitHub. If it was ever pushed to GitHub, we must change or rotate the database password and remove the exposed secret from the repository.
 
 ## Q2. The given `GET /books` route had no `await` before `Book.find()`. What did the variable `books` hold instead of the list, and what did the client get?
 
-Your answer:
+Your answer:Without await, the variable books held a Promise instead of the actual list of books. The client received the Promise rather than the book documents. We fixed this by adding await before Book.find() so the actual list is returned.
