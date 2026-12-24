@@ -28,7 +28,7 @@
 
   <!-- ===== Lab 13: you edit ONLY the code between this <script> tag and its </script>. ===== -->
   <script type="text/babel">
-// author: your-github-username
+// author: manan8989-png
 
 const { useState, useEffect } = React;   // the same as:  import { useState, useEffect } from "react"
 
@@ -45,7 +45,15 @@ function Counter() {
 }
 
 // ---- Part B1 and Part C7: write the Note component here ----
-
+function Note(props) {
+  const [likes, setLikes] = useState(0);
+  return (
+    <li>
+      {props.title}: {props.text}
+      <button onClick={() => setLikes(likes + 1)}>Likes: {likes}</button>
+    </li>
+  );
+}
 
 // ---- The notes app ----
 function NotesApp() {
@@ -55,7 +63,7 @@ function NotesApp() {
   const [error, setError] = useState("");
 
   // Load the notes from the API after the first draw.
-  // Part C6: this runs again and again. Open the Console (F12) and watch.
+  // Part C6: the empty [] makes this run only once, not after every draw.
   useEffect(() => {
     async function load() {
       console.log("Fetching notes...");
@@ -69,7 +77,7 @@ function NotesApp() {
       }
     }
     load();
-  });
+  }, []);
 
   // Send a new note to the API (POST).
   async function addNote() {
@@ -81,7 +89,8 @@ function NotesApp() {
       });
       if (!res.ok) throw new Error("POST /notes failed: " + res.status);
       const created = await res.json();
-      // Part B4: put the saved note on the screen here.
+      // Part B4: make a new list with the old notes and the saved one at the end.
+      setNotes([...notes, created]);
 
       setTitle("");
       setText("");
@@ -94,12 +103,11 @@ function NotesApp() {
   return (
     <div>
       <h2>My notes</h2>
-      {/* Part B3: the "Number of notes" line goes here. */}
+      <p className="count">Number of notes: {notes.length}</p>
       <p className="error">{error}</p>
       <ul>
-        {/* Part B2: draw each note with your Note component instead. */}
         {notes.map((n) => (
-          <li key={n._id}>{n.title}: {n.text}</li>
+          <Note key={n._id} title={n.title} text={n.text} />
         ))}
       </ul>
 
