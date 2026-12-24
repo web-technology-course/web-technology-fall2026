@@ -2,44 +2,103 @@
 <html>
 <head>
     <title>Coding Society</title>
-    <meta name="author" content="your-github-username">
+    <meta name="author" content="MaharOwais">
     <!-- This one CSS line only makes table borders visible. CSS starts in Lab 3. -->
     <style>table, th, td { border: 1px solid black; }</style>
 </head>
 <body>
-    <!--
-        TODO (Lab 2): this page is built only from <div>s.
-        Rebuild it with semantic tags, then add the timetable and the form.
-        Follow Parts B and C of README.md. Delete this comment when you're done.
-    -->
-    <div class="top">
-        <div class="site-title">University Coding Society</div>
-        <div class="links">
+    <header>
+        <h1>University Coding Society</h1>
+        <nav>
             <a href="#timetable">Timetable</a>
             <a href="#join">Join</a>
             <a href="#news">News</a>
-        </div>
-    </div>
+        </nav>
+    </header>
 
-    <div class="content">
-        <div class="block" id="timetable">
-            <div class="heading">Weekly timetable</div>
-            <!-- TODO: the timetable <table> goes here -->
-        </div>
+    <main>
+        <section id="timetable">
+            <h2>Weekly timetable</h2>
+            <table>
+                <caption>Weekly Coding Society Timetable</caption>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Activity</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monday</td>
+                        <td>4:00 PM - 5:00 PM</td>
+                        <td>HTML Basics</td>
+                        <td>Lab 1</td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>4:00 PM - 5:00 PM</td>
+                        <td>JavaScript Practice</td>
+                        <td>Lab 2</td>
+                    </tr>
+                    <tr>
+                        <td>Friday</td>
+                        <td>3:00 PM - 5:00 PM</td>
+                        <td>Project Work</td>
+                        <td>Lab 1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
 
-        <div class="block" id="join">
-            <div class="heading">Join the society</div>
-            <!-- TODO: the registration <form> goes here -->
-        </div>
+        <section id="join">
+            <h2>Join the society</h2>
+            <form action="#" method="post">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+                <br><br>
 
-        <div class="story" id="news">
-            <div class="heading">We won the hackathon</div>
-            <img src="team.jpg" alt="image">
-            <div>Our team of four built a bus-tracking app in 24 hours and took first place.</div>
-            <div>To read the full story <a href="https://example.com/hackathon">click here</a>.</div>
-        </div>
-    </div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <br><br>
 
-    <div class="bottom">University Coding Society, 2026</div>
+                <label for="year">Year of Study:</label>
+                <select id="year" name="year">
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+                <br><br>
+
+                <fieldset>
+                    <legend>Interests:</legend>
+                    <input type="checkbox" id="web" name="interest" value="web">
+                    <label for="web">Web Development</label>
+                    <br>
+                    <input type="checkbox" id="ai" name="interest" value="ai">
+                    <label for="ai">AI</label>
+                </fieldset>
+                <br>
+
+                <label for="message">Why do you want to join?</label>
+                <br>
+                <textarea id="message" name="message" rows="4" cols="30"></textarea>
+                <br><br>
+
+                <button type="submit">Join Society</button>
+            </form>
+        </section>
+
+        <article id="news">
+            <h2>We won the hackathon</h2>
+            <img src="team.jpg" alt="Coding Society team celebrating after winning the hackathon">
+            <p>Our team of four built a bus-tracking app in 24 hours and took first place.</p>
+            <p>To read the full story <a href="https://example.com/hackathon">read the full hackathon story</a>.</p>
+        </article>
+    </main>
+
+    <footer>University Coding Society, 2026</footer>
 </body>
 </html>
