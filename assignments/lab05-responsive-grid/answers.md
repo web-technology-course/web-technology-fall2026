@@ -24,8 +24,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Your `@media` block sits below the normal `.cards` rule. On a small screen, why does the rule inside `@media` win? What would go wrong if you moved the whole `@media` block to the top of the file?
 
-Your answer:
+Your answer:The @media rule wins because it comes after the normal .cards rule and overrides it when the screen is small. If we move it to the top, the normal .cards rule may override the media query styling.
 
 ## Q2. Before Part C, the cards stacked when you dragged the window narrow, but not in phone mode. What does the viewport tag tell the phone, and why did that fix it?
 
-Your answer:
+Your answer:The viewport tag tells the phone to display the webpage according to the actual width of its screen. It fixes the problem by allowing media queries to work correctly on mobile devices.
