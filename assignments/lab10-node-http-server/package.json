@@ -1,0 +1,13 @@
+{
+  "name": "lab10-node-http-server",
+  "version": "1.0.0",
+  "description": "Lab 10: my first HTTP server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
