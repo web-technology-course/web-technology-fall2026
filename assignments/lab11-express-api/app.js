@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: mehreenmuqadas862-stack
 // Lab 11: the books API. The books live in an ARRAY in memory, so they are lost when the server stops.
 // This file BUILDS the app and exports it. server.js starts it. Never call app.listen in this file.
 
@@ -8,11 +8,30 @@ export const app = express();
 
 // ---------- Middleware: every request walks through these, top to bottom ----------
 
-// TODO C8: write the logger guard here, ABOVE express.json(), and switch it on with app.use(logger).
+// C8: the logger prints the method and the url, never the body.
+function logger(req, res, next) {
+  console.log(req.method + " " + req.url);
+  next();
+}
+app.use(logger);
 
 app.use(express.json());   // reads a JSON body and puts it in req.body
 
-// TODO C9 + C10: write the validateBook guard here.
+// C9 + C10 + C11: the validateBook guard.
+function validateBook(req, res, next) {
+  const body = req.body ?? {};
+
+  if (typeof body.title !== "string" || body.title.trim() === "") {
+    return res.status(400).json({ error: "title is required" });
+  }
+  if (body.title.trim().length > 100) {
+    return res.status(400).json({ error: "title is too long" });
+  }
+  if (typeof body.author !== "string" || body.author.trim() === "") {
+    return res.status(400).json({ error: "author is required" });
+  }
+  next();
+}
 
 // ---------- Data ----------
 const books = [
@@ -23,30 +42,69 @@ let nextId = 3;
 
 // ---------- Routes ----------
 
-// GET /books -> list every book.
-// TODO B1: also handle GET /books?q=word (only books whose title contains the word).
+// B1: GET /books and GET /books?q=word
 app.get("/books", (req, res) => {
+  const q = req.query.q;
+  if (typeof q === "string") {
+    const found = books.filter((b) =>
+      b.title.toLowerCase().includes(q.toLowerCase())
+    );
+    return res.json(found);
+  }
   res.json(books);
 });
 
-// GET /books/2 -> one book. This route has a BUG (Part C7): it always answers 404.
+// C7: the bug was that req.params.id is TEXT, but b.id is a NUMBER.
 app.get("/books/:id", (req, res) => {
-  const book = books.find((b) => b.id === req.params.id);
+  const book = books.find((b) => b.id === Number(req.params.id));
   if (!book) {
     return res.status(404).json({ error: "Book not found" });
   }
   res.json(book);
 });
 
-// TODO B2 + B3: POST /books
+// B2 + B3: POST /books copies only title and author.
+app.post("/books", validateBook, (req, res) => {
+  const book = {
+    id: nextId++,
+    title: req.body.title.trim(),
+    author: req.body.author.trim(),
+  };
+  books.push(book);
+  res.status(201).json(book);
+});
 
-// TODO B4: PUT /books/:id
+// B4: PUT /books/:id
+app.put("/books/:id", validateBook, (req, res) => {
+  const book = books.find((b) => b.id === Number(req.params.id));
+  if (!book) {
+    return res.status(404).json({ error: "Book not found" });
+  }
+  book.title = req.body.title.trim();
+  book.author = req.body.author.trim();
+  res.json(book);
+});
 
-// TODO B5: DELETE /books/:id
+// B5: DELETE /books/:id
+app.delete("/books/:id", (req, res) => {
+  const index = books.findIndex((b) => b.id === Number(req.params.id));
+  if (index === -1) {
+    return res.status(404).json({ error: "Book not found" });
+  }
+  const removed = books.splice(index, 1)[0];
+  res.json(removed);
+});
 
 // A route that fails on purpose, so you can see the error handler work. Keep it.
 app.get("/boom", (req, res) => {
   throw new Error("something broke inside the kitchen");
 });
 
-// TODO C12: the error handler goes here, LAST, with four parameters.
+// C12: the error handler is LAST and has four parameters.
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Bad request" });
+  }
+  res.status(500).json({ error: "Something went wrong" });
+});
