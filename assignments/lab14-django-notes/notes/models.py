@@ -1,4 +1,4 @@
-# author: your-github-username
+# author: manan8989-png
 from django.db import models
 
 
@@ -8,6 +8,7 @@ class Note(models.Model):
     text = models.TextField(max_length=2000)
     created = models.DateTimeField(auto_now_add=True)  # filled in automatically when the note is created
     # Part B1: add the "done" field on the next line.
+    done = models.BooleanField(default=False)
 
     def __str__(self):
         return self.title  # how a note is shown in the admin page and in the shell
