@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. Setting `width` on the menu links did nothing until you added `display: inline-block`. Why?
 
-Your answer:
+Your answer:Menu links are inline elements by default, so their width cannot be set normally.By adding display,inline-block, we can set their width and height.
 
 ## Q2. Does `display: flex` go on the parent or on the children? What happens to the children when you add it?
 
-Your answer:
+Your answer:display: flex is applied to the parent element, not the children. It makes the children arrange themselves in a flexible row by default and helps control their alignment and spacing.
