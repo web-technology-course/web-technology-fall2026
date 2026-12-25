@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. You clicked Like on one note and only that note's number went up. Why didn't the other notes change too?
 
-Your answer:
+Your answer:Each note has its own data and Like count. When I clicked Like, only the selected note's count was updated, so the other notes remained unchanged.
 
 ## Q2. Before your fix in Part C, "Fetching notes..." printed again and again. Why did that happen, and what did adding `[]` change?
 
-Your answer:
+Your answer:The useEffect was running again after every re-render because it did not have a dependency array. Adding an empty [] made it run only once when the component first loaded, so the repeated fetching stopped.

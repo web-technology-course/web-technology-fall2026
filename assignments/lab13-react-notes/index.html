@@ -28,9 +28,9 @@
 
   <!-- ===== Lab 13: you edit ONLY the code between this <script> tag and its </script>. ===== -->
   <script type="text/babel">
-// author: your-github-username
+// author: sh1163129-png
 
-const { useState, useEffect } = React;   // the same as:  import { useState, useEffect } from "react"
+const { useState, useEffect } = React;   // the same as: import { useState, useEffect } from "react"
 
 const API_URL = "http://localhost:3000/notes";
 
@@ -46,6 +46,18 @@ function Counter() {
 
 // ---- Part B1 and Part C7: write the Note component here ----
 
+function Note(props) {
+  const [likes, setLikes] = useState(0);
+
+  return (
+    <li>
+      {props.title}: {props.text}
+      <button onClick={() => setLikes(likes + 1)}>
+        Likes: {likes}
+      </button>
+    </li>
+  );
+}
 
 // ---- The notes app ----
 function NotesApp() {
@@ -69,7 +81,7 @@ function NotesApp() {
       }
     }
     load();
-  });
+  }, []);
 
   // Send a new note to the API (POST).
   async function addNote() {
@@ -82,6 +94,7 @@ function NotesApp() {
       if (!res.ok) throw new Error("POST /notes failed: " + res.status);
       const created = await res.json();
       // Part B4: put the saved note on the screen here.
+      setNotes([...notes, created]);
 
       setTitle("");
       setText("");
@@ -95,11 +108,12 @@ function NotesApp() {
     <div>
       <h2>My notes</h2>
       {/* Part B3: the "Number of notes" line goes here. */}
+      <p className="count">Number of notes: {notes.length}</p>
       <p className="error">{error}</p>
       <ul>
         {/* Part B2: draw each note with your Note component instead. */}
         {notes.map((n) => (
-          <li key={n._id}>{n.title}: {n.text}</li>
+          <Note key={n._id} title={n.title} text={n.text} />
         ))}
       </ul>
 
