@@ -28,15 +28,17 @@
 
   <!-- ===== Lab 13: you edit ONLY the code between this <script> tag and its </script>. ===== -->
   <script type="text/babel">
-// author: your-github-username
 
-const { useState, useEffect } = React;   // the same as:  import { useState, useEffect } from "react"
+// author: farwasadiq
+
+const { useState, useEffect } = React;
 
 const API_URL = "http://localhost:3000/notes";
 
-// ---- Part A: a counter to play with (not marked) ----
+// ---- Part A: Counter ----
 function Counter() {
-  const [count, setCount] = useState(0);   // [the value, the function that changes it]
+  const [count, setCount] = useState(0);
+
   return (
     <button onClick={() => setCount(count + 1)}>
       Clicked {count} times
@@ -44,34 +46,50 @@ function Counter() {
   );
 }
 
-// ---- Part B1 and Part C7: write the Note component here ----
+// ---- Part B1 and Part C7: Note component ----
+function Note(props) {
+  const [likes, setLikes] = useState(0);
 
+  return (
+    <li>
+      {props.title}: {props.text}
+      <button onClick={() => setLikes(likes + 1)}>
+        Likes: {likes}
+      </button>
+    </li>
+  );
+}
 
-// ---- The notes app ----
+// ---- Notes App ----
 function NotesApp() {
-  const [notes, setNotes] = useState([]);   // starts EMPTY: the first draw happens before the fetch ends
+  const [notes, setNotes] = useState([]);
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
 
-  // Load the notes from the API after the first draw.
-  // Part C6: this runs again and again. Open the Console (F12) and watch.
+  // Part C6: Fetch notes only once
   useEffect(() => {
     async function load() {
       console.log("Fetching notes...");
+
       try {
         const res = await fetch(API_URL);
-        if (!res.ok) throw new Error("GET /notes failed: " + res.status);
+
+        if (!res.ok) {
+          throw new Error("GET /notes failed: " + res.status);
+        }
+
         const data = await res.json();
-        setNotes(data);   // new value -> React redraws the list
+        setNotes(data);
       } catch (err) {
         setError("Could not load notes: " + err.message);
       }
     }
-    load();
-  });
 
-  // Send a new note to the API (POST).
+    load();
+  }, []);
+
+  // Part B4: Add a new note
   async function addNote() {
     try {
       const res = await fetch(API_URL, {
@@ -79,9 +97,14 @@ function NotesApp() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: title, text: text }),
       });
-      if (!res.ok) throw new Error("POST /notes failed: " + res.status);
+
+      if (!res.ok) {
+        throw new Error("POST /notes failed: " + res.status);
+      }
+
       const created = await res.json();
-      // Part B4: put the saved note on the screen here.
+
+      setNotes([...notes, created]);
 
       setTitle("");
       setText("");
@@ -94,18 +117,39 @@ function NotesApp() {
   return (
     <div>
       <h2>My notes</h2>
-      {/* Part B3: the "Number of notes" line goes here. */}
+
+      {/* Part B3: Notes count */}
+      <p className="count">
+        Number of notes: {notes.length}
+      </p>
+
       <p className="error">{error}</p>
+
       <ul>
-        {/* Part B2: draw each note with your Note component instead. */}
+        {/* Part B2: Use Note component */}
         {notes.map((n) => (
-          <li key={n._id}>{n.title}: {n.text}</li>
+          <Note
+            key={n._id}
+            title={n.title}
+            text={n.text}
+          />
         ))}
       </ul>
 
       <h3>Add a note</h3>
-      <input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <input placeholder="Text" value={text} onChange={(e) => setText(e.target.value)} />
+
+      <input
+        placeholder="Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
+
+      <input
+        placeholder="Text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+
       <button onClick={addNote}>Add</button>
     </div>
   );
@@ -121,6 +165,7 @@ function App() {
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
   </script>
   <!-- ===== End of the part you edit. ===== -->
 </body>

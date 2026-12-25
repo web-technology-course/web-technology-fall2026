@@ -4,10 +4,10 @@
 
 Write ONE word or number after each colon, from the choices in brackets. Don't change anything else on the line.
 
-- W1 In `const [count, setCount] = useState(0);` which name is the function that changes the value (count / setCount):
-- W2 In JSX, which do you write to give an element a CSS class (class / className):
-- W3 With the empty `[]` at the end, how often does `useEffect` run (once / always):
-- W4 Which HTTP status code does the notes API send back when a note is added successfully (a number):
+- W1 In `const [count, setCount] = useState(0);` which name is the function that changes the value (count / setCount):setCount
+- W2 In JSX, which do you write to give an element a CSS class (class / className):className
+- W3 With the empty `[]` at the end, how often does `useEffect` run (once / always):once
+- W4 Which HTTP status code does the notes API send back when a note is added successfully (a number):201
 
 ## Explain it
 
@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. You clicked Like on one note and only that note's number went up. Why didn't the other notes change too?
 
-Your answer:
+Your answer:Every note component has its own like state. when ones note components like button clicked only that components state update.
 
 ## Q2. Before your fix in Part C, "Fetching notes..." printed again and again. Why did that happen, and what did adding `[]` change?
 
-Your answer:
+Your answer:First there wasn't empty array dependency[] in useEffect.Thats why after every render the effect runs again and again. By adding [] this the effect run once after initial render.
