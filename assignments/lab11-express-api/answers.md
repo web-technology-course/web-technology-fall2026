@@ -16,8 +16,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. The given `GET /books/:id` route always answered 404, even for a book that exists. What was wrong, and how did you fix it?
 
-Your answer:
+Your answer:The problem was that req.params.id returned text, but the book IDs were stored as numbers. I fixed it by using Number(req.params.id) to convert the text into a number before comparing it with the book ID.
 
 ## Q2. A web page with a form can already check that the title is not empty. Why must `validateBook` check it again on the server?
 
-Your answer:
+Your answer:Client-side validation can be bypassed, and someone can send a request directly to the server. Server-side validation makes sure that invalid data is rejected before it is stored in the books array.
