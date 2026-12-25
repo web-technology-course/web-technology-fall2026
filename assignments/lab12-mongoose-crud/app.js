@@ -1,4 +1,4 @@
-// author: your-github-username
+// author: sh1163129-png
 // Lab 12: the books API from Lab 11, with the array replaced by MongoDB through Mongoose.
 // This file BUILDS the app and exports it. It never connects and never listens:
 // server.js (npm start) and practice-server.js (npm run practice) do that, and so do the tests.
@@ -27,18 +27,30 @@ function validateBook(req, res, next) {
   next();
 }
 
-// TODO B2: write the checkId guard here (R22, section 3).
+// B2: checkId guard
+function checkId(req, res, next) {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(404).json({ error: "Book not found" });
+  }
+  next();
+}
 
 app.use(logger);
 app.use(express.json());
 
 // ---------- Routes: every database call is awaited, inside try / catch ----------
 
-// GET /books -> every book. This route has a BUG (Part C7): it never answers the list.
-// TODO C9: also handle GET /books?author=Name
+// C7 and C9: GET every book or filter by author
 app.get("/books", async (req, res) => {
   try {
-    const books = Book.find();
+    const filter = {};
+
+    if (req.query.author !== undefined) {
+      filter.author = req.query.author;
+    }
+
+    const books = await Book.find(filter);
+
     res.json(books);
   } catch (err) {
     console.error("Error:", err.message);
@@ -46,15 +58,93 @@ app.get("/books", async (req, res) => {
   }
 });
 
-// TODO B2: GET /books/:id
+// B2: GET /books/:id
+app.get("/books/:id", checkId, async (req, res) => {
+  try {
+    const book = await Book.findById(req.params.id);
 
-// TODO B3: POST /books
+    if (!book) {
+      return res.status(404).json({ error: "Book not found" });
+    }
 
-// TODO B4: PUT /books/:id
+    res.json(book);
+  } catch (err) {
+    console.error("Error:", err.message);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
 
-// TODO B5: DELETE /books/:id
+// B3: POST /books
+app.post("/books", validateBook, async (req, res) => {
+  try {
+    const { title, author } = req.body;
 
-// TODO C10: PUT /books/:id/read
+    const book = await Book.create({ title, author });
+
+    res.status(201).json(book);
+  } catch (err) {
+    console.error("Error:", err.message);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+// B4: PUT /books/:id
+app.put("/books/:id", checkId, validateBook, async (req, res) => {
+  try {
+    const { title, author } = req.body;
+
+    const book = await Book.findByIdAndUpdate(
+      req.params.id,
+      { title, author },
+      { returnDocument: "after", runValidators: true }
+    );
+
+    if (!book) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    res.json(book);
+  } catch (err) {
+    console.error("Error:", err.message);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+// B5: DELETE /books/:id
+app.delete("/books/:id", checkId, async (req, res) => {
+  try {
+    const book = await Book.findByIdAndDelete(req.params.id);
+
+    if (!book) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    res.json(book);
+  } catch (err) {
+    console.error("Error:", err.message);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
+
+// C10: PUT /books/:id/read
+app.put("/books/:id/read", checkId, async (req, res) => {
+  try {
+    const book = await Book.findByIdAndUpdate(
+      req.params.id,
+      { read: true },
+      { returnDocument: "after", runValidators: true }
+    );
+
+    if (!book) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    res.json(book);
+  } catch (err) {
+    console.error("Error:", err.message);
+    res.status(500).json({ error: "Something went wrong" });
+  }
+});
 
 // ---------- Error handler: four parameters, and LAST ----------
 app.use((err, req, res, next) => {
