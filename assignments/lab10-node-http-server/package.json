@@ -1,0 +1,13 @@
+{
+  "name": "lab10-node-http-server",
+  "version": "1.0.0",
+  "description": "Lab 10 - Node.js, npm and Your First HTTP Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "hamzajatoi105",
+  "license": "ISC",
+  "type": "module"
+}
