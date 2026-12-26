@@ -6,9 +6,9 @@ Write ONE number after each colon (pixels, no "px"). Don't change anything else 
 
 A box has `width: 300px; padding: 20px; border: 5px solid; margin: 10px;`
 
-- N1 how wide the box is, not counting margin, with the default box-sizing:
-- N2 how wide the box is, not counting margin, with `box-sizing: border-box`:
-- N3 how wide the content area is, with `box-sizing: border-box`:
+- N1 how wide the box is, not counting margin, with the default box-sizing: 350
+- N2 how wide the box is, not counting margin, with `box-sizing: border-box`: 300
+- N3 how wide the content area is, with `box-sizing: border-box`: 250
 
 ## Explain it
 
@@ -17,8 +17,8 @@ words. Don't delete or change the question lines.
 
 ## Q1. In your page, `.note` and `#special` both set a colour for the second paragraph. Which colour does it show, and why?
 
-Your answer:
+Your answer: The second paragraph shows the `crimson` colour set by `#special`. This happens because in CSS, an ID selector (`#special`) has higher specificity than a class selector (`.note`), so the browser always picks the ID rule when both target the same element.
 
 ## Q2. What is the difference between `padding` and `margin`? Which one gets the card's background colour?
 
-Your answer:
+Your answer: `padding` creates space inside an element's border between the content and the border, while `margin` creates empty space outside the border to push other elements away. Only `padding` gets the card's background colour because `margin` is always transparent.
