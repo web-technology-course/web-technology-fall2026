@@ -1,38 +1,66 @@
-// author: your-github-username
-
-// Lab 10. Your first server. Follow Parts B and C of README.md.
-// Replace "your-github-username" on the first line with your own GitHub
-// username, and keep that line.
-// Start it with:  npm start   (or:  node server.js)   Stop it with Ctrl + C.
-// After EVERY change: stop the server and start it again.
+ // author: ayeshasaad07
 
 import http from "node:http";
 
-// The tests give your server a free door number in PORT.
-// Leave this line exactly as it is.
+// PORT for testing
 const PORT = process.env.PORT || 3000;
 
-// Our data lives in a plain array, like in L14.
-// B3: add a fourth item of your own here.
+// Menu items
 const menu = [
-  { name: "Chai", price: 50 },
-  { name: "Samosa", price: 40 },
   { name: "Biryani", price: 250 },
+  { name: "Chai", price: 50 },
+  { name: "Samosa", price: 80 },
+  { name: "Lassi", price: 90 },
 ];
 
-// This function runs once for EVERY request that arrives.
-// req = the request (what the client asked for), res = the response we send back.
+// Visit counter
+let visits = 0;
+
+// Create HTTP server
 const server = http.createServer((req, res) => {
+
+  // B2: Home route
   if (req.url === "/") {
     res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("Hello from the kitchen!");
-  } else {
-    // B4: this branch has a bug. Find it.
-    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("Welcome to the Lab 10 kitchen!");
+  }
+
+  // B3: Menu route
+  else if (req.url === "/menu") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(menu));
+  }
+
+  // C6: Visits counter
+  else if (req.url === "/visits") {
+    visits = visits + 1;
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ visits: visits }));
+  }
+
+  // C7: Cheap items
+  else if (req.url === "/cheap") {
+    const cheap = [];
+
+    for (let i = 0; i < menu.length; i++) {
+      if (menu[i].price < 100) {
+        cheap.push(menu[i]);
+      }
+    }
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(cheap));
+  }
+
+  // B4: Not found
+  else {
+    res.writeHead(404, { "Content-Type": "text/plain" });
     res.end("Not found");
   }
 });
 
+// Start server
 server.listen(PORT, () => {
   console.log("Server running at http://localhost:" + PORT);
 });
