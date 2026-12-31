@@ -4,10 +4,10 @@
 
 Write ONE word or number after each colon, from the choices in brackets. Don't change anything else on the line.
 
-- W1 Which status code means "it worked and made something new" (number):
-- W2 For `GET /books/7`, what is `req.params.id` (number / text):
-- W3 Which verb updates a book that already exists (GET / POST / PUT / DELETE):
-- W4 A client sends a book with no title. Which status code does your API send (number):
+- W1 Which status code means "it worked and made something new" (number): 201 
+- W2 For `GET /books/7`, what is `req.params.id` (number / text): text
+- W3 Which verb updates a book that already exists (GET / POST / PUT / DELETE): PUT
+- W4 A client sends a book with no title. Which status code does your API send (number): 400
 
 ## Explain it
 
@@ -18,6 +18,10 @@ words. Don't delete or change the question lines.
 
 Your answer:
 
+As req.params.id is text (eg. '2') and the books have an id which is a number the === comparison would never match. I’ve fixed this by using Number(req.params.id) so that the route works and returns a 404 if the book does not exist.
+
 ## Q2. A web page with a form can already check that the title is not empty. Why must `validateBook` check it again on the server?
 
 Your answer:
+
+The check in the browser can be skipped or changed, and a client can send requests straight to the API with a tool such as curl or Postman, without using the form at all. The server is the part I control, so validateBook has to reject bad data there before it gets saved.
