@@ -7,14 +7,14 @@
 <body>
   <h1>My notes</h1>
 
-  {# This is a comment in a Django template: it is never sent to the browser. #}
   <ul>
     {% for n in notes %}
       <li>
-        {# Part C8: make the title a link to the note's own page. #}
-        {{ n.title }}: {{ n.text }}
-        {# Part B4: show "Done: " and the note's done value here. #}
+        <a href="/note/{{ n.pk }}/">{{ n.title }}</a>: {{ n.text }}
+        <p>Done: {{ n.done }}</p>
+
         <form method="post" action="{% url 'delete_note' n.pk %}" style="display:inline">
+          {% csrf_token %}
           <button type="submit">Delete</button>
         </form>
       </li>
