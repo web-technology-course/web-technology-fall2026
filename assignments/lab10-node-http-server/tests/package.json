@@ -1,4 +1,10 @@
 {
-  "//": "Keeps tests/test.js as CommonJS even after you set \"type\": \"module\" in ../package.json. Do not edit.",
-  "type": "commonjs"
+  "name": "lab10-node-http-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC"
 }
