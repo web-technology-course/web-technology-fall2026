@@ -2,6 +2,8 @@
 // This is an ES module (the file ends in .mjs), so it uses import.
 // B5. Write your two import lines below this comment, at the top of the file.
 
+import { loadMenu, renderMenu, loadSpecial, showMenu } from "./menu.mjs";
+import kitchen from "./kitchen.cjs";
 
 const { openKitchen } = kitchen;
 
