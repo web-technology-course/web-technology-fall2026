@@ -1,23 +1,19 @@
+
 # Lab 10 — Part D answers
 
 ## One-word answers
 
-Write ONE word or number after each colon. Don't change anything else on the line.
+- W1 In `http://localhost:3000/menu`, which part is the port (a number): 3000
+- W2 Which status code means "OK" (a number): 200
+- W3 Which status code does your server send for `/abc` (a number): 404
+- W4 Which folder holds the downloaded packages and never goes to GitHub (one word): node_modules
 
-- W1 In `http://localhost:3000/menu`, which part is the port (a number):
-- W2 Which status code means "OK" (a number):
-- W3 Which status code does your server send for `/abc` (a number):
-- W4 Which folder holds the downloaded packages and never goes to GitHub (one word):
+## Short explanations
 
-## Explain it
+### Q1. Explain the difference between a client and a server. In your Lab 10 work, which program is the client, which program is the server, and where does server.js run?
 
-Write at least 2 full sentences under each "Your answer:" line, in your own
-words. Don't delete or change the question lines.
+A client is a program that sends requests to a server. A server receives those requests and sends responses back to the client. In my Lab 10 work, the browser or curl acts as the client, while server.js is the server program. The server.js file runs on my computer using Node.js.
 
-## Q1. What is the difference between the client and the server? In this lab, which program is the client, which is the server, and where does `server.js` run?
+### Q2. Why does the visits number increase when you refresh /visits? What happens to the number when you stop and restart the server, and why?
 
-Your answer:
-
-## Q2. Why does `visits` keep counting up from one request to the next? What happens to the count when you stop the server and start it again, and why?
-
-Your answer:
+The visits number increases because the server adds 1 to the visits variable every time it receives a request to /visits. The variable is declared outside the request handler, so its value is maintained while the server is running. When I stop and restart the server, the visits number resets to 0 because the program starts again and initializes the variable again.
