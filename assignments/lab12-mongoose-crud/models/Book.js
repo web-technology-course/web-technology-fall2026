@@ -2,9 +2,12 @@
 import mongoose from "mongoose";
 
 const bookSchema = new mongoose.Schema({
-  // TODO B1: title  -> text, required, trim the spaces, at most 100 characters
-  // TODO B1: author -> text, required, trim the spaces, at most 100 characters
-  // TODO C8: read   -> true/false, and false when nobody says otherwise
+  // B1: title
+  title: { type: String, required: true, trim: true, maxlength: 100 },
+  // B1: author
+  author: { type: String, required: true, trim: true, maxlength: 100 },
+  // C8: read
+  read: { type: Boolean, default: false },
 });
 
 export const Book = mongoose.model("Book", bookSchema);   // Mongoose stores these in a collection named "books"
