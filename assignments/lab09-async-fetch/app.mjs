@@ -1,7 +1,9 @@
-// Lab 9. Run everything with:  node app.mjs
-// This is an ES module (the file ends in .mjs), so it uses import.
-// B5. Write your two import lines below this comment, at the top of the file.
 
+// Lab 9. Run everything with: node app.mjs
+
+// B5. Import ES module and CommonJS kitchen.
+import { loadMenu, renderMenu, loadSpecial, showMenu } from "./menu.mjs";
+import kitchen from "./kitchen.cjs";
 
 const { openKitchen } = kitchen;
 
